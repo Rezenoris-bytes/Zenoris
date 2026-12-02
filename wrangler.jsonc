@@ -1,0 +1,13 @@
+// Cloudflare Workers — static assets only (free plan, no Worker script runs).
+// Build: `npm run build` → ./out. Deploy: `npx wrangler deploy` (or Cloudflare dashboard → Workers Builds).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vignesh-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /personal → personal.html, unknown paths → 404.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

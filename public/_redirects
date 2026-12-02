@@ -1,0 +1,2 @@
+# Cloudflare static-asset redirects
+/favicon.ico /icon.svg 301
