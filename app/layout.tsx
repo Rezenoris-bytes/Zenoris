@@ -62,7 +62,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
-      <body className="min-h-dvh">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before React
+          hydrates. This only ignores attribute differences on <body> itself, not its children. */}
+      <body className="min-h-dvh" suppressHydrationWarning>
         <a
           href="#main"
           className="t-meta fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-3 py-2 text-paper focus:translate-y-0"
