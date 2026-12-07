@@ -1,0 +1,35 @@
+{
+  "slug": "hr-recruitment-portal",
+  "title": "HR Recruitment Portal",
+  "summary": "Candidate and recruitment management with auth and background jobs.",
+  "role": null,
+  "timeline": null,
+  "context": "Project",
+  "client": null,
+  "confidential": false,
+  "stack": ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Clerk", "Redis", "BullMQ"],
+  "links": { "demo": null, "github": null, "video": null },
+
+  "problem": { "who": null, "before": null },
+  "goal": { "prove": null, "constraints": [] },
+
+  "architecture": {
+    "pipeline": [
+      { "label": "Candidates", "kind": "input" },
+      { "label": "Next.js UI", "kind": "process" },
+      { "label": "NestJS API", "kind": "process" },
+      { "label": "BullMQ jobs", "kind": "process" },
+      { "label": "Postgres", "kind": "store" }
+    ],
+    "modules": [
+      { "name": "Front end (Next.js)", "text": "The portal for managing candidates and recruitment activities." },
+      { "name": "Auth (Clerk)", "text": "Sign-in and user management through Clerk." },
+      { "name": "API (NestJS + Prisma)", "text": "A NestJS back end with Prisma over PostgreSQL." },
+      { "name": "Background jobs (Redis + BullMQ)", "text": "Work that shouldn't block a request runs as queued jobs." }
+    ]
+  },
+
+  "build": { "decisions": [], "hardProblems": [], "snippets": [] },
+  "demo": { "video": null, "screenshots": [] },
+  "result": { "worked": null, "numbers": [], "change": null, "status": null }
+}

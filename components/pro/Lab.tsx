@@ -12,7 +12,7 @@ export function Lab() {
       id="lab"
       index={chapter("pro", "lab")}
       label="Lab"
-      title={["Rough cuts", <>& <span className="serif-accent text-brand">experiments</span>.</>]}
+      title={["Rough cuts", <>& <span className="text-ink-2">experiments</span>.</>]}
       intro="Things I'm working with outside client delivery. Short notes, not polished case studies."
     >
       <ol className="grid gap-px border border-line bg-line sm:grid-cols-2">

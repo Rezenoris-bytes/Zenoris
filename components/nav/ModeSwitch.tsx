@@ -14,7 +14,7 @@ export function ModeSwitch({ id = "mode", compact = false }: { id?: string; comp
 
   return (
     <nav aria-label="Experience" className="relative">
-      <ul className="flex items-center rounded-full border border-line p-1">
+      <ul className={`flex items-center rounded-full border border-line ${compact ? "p-0.5" : "p-1"}`}>
         {(Object.keys(modes) as Mode[]).map((m) => {
           const active = m === mode;
           return (
@@ -35,15 +35,20 @@ export function ModeSwitch({ id = "mode", compact = false }: { id?: string; comp
                   e.preventDefault();
                   go(m);
                 }}
-                className={`t-meta relative z-10 flex items-center gap-2 rounded-full px-3 py-2 transition-colors duration-200 active:scale-[0.97] ${
-                  active ? "text-paper" : "text-ink-2 hover:text-ink"
-                }`}
+                className={`t-meta relative z-10 flex items-center gap-1.5 rounded-full transition-colors duration-200 active:scale-[0.97] ${
+                  compact ? "px-2.5 py-1 text-[12px] tracking-[0.02em]" : "px-3 py-2"
+                } ${active ? "text-paper" : "text-ink-2 hover:text-ink"}`}
               >
                 <span className={active ? "inline-block size-1.5 rounded-full bg-tally" : "hidden"} aria-hidden />
-                <span aria-hidden>
-                  {modes[m].track}
-                </span>
-                <span className={compact ? "sr-only sm:not-sr-only" : ""}>{modes[m].label}</span>
+                {!compact && <span aria-hidden>{modes[m].track}</span>}
+                {compact ? (
+                  <>
+                    <span className="sm:hidden">{modes[m].short}</span>
+                    <span className="hidden sm:inline">{modes[m].label}</span>
+                  </>
+                ) : (
+                  <span>{modes[m].label}</span>
+                )}
               </Link>
             </li>
           );

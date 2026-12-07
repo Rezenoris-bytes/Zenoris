@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/ui/Reveal";
 
 export function About() {
   return (
-    <Section id="about" index={chapter("pro", "about")} label="About" title={["Hello.", <>I connect <span className="serif-accent text-brand">models</span> to the</>, "messy middle."]}>
+    <Section id="about" index={chapter("pro", "about")} label="About" title={["Hello.", <>I connect <span className="text-ink-2">models</span> to the</>, "messy middle."]}>
       <div className="grid gap-12 lg:grid-cols-12">
         {site.portrait && (
           <FadeIn className="max-w-[320px] lg:col-span-3 lg:max-w-none">

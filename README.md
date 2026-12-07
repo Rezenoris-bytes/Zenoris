@@ -27,8 +27,9 @@ npm start            # serve ./out locally
 | File | What |
 |---|---|
 | `content/site.ts` | name, role, email, socials, portrait, motto, résumé path |
-| `content/projects.ts` | projects, pipeline stages (drawn as diagrams), case-study text, "still to add" |
-| `content/professional.ts` | about, toolkit, experience, Lab |
+| `content/work/*.json` | one file per case study (schema: `content/work/schema.ts`) — header, problem, POC goal, architecture, build decisions, demo, result |
+| `content/projects.ts` | which case studies appear, in what order (also Next/Previous order), plus the smaller "also built" list |
+| `content/professional.ts` | about, stack (with logo slugs from simpleicons.org), experience story, Lab |
 | `content/personal.ts` | showreel, channels, photos (put files in `public/photos`), interests, training log, learning |
 
 `null` fields render as dashed **"To add"** markers in development. Production builds (`.env.production`,

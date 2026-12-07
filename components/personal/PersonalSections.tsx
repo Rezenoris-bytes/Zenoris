@@ -1,52 +1,49 @@
 import { chapter } from "@/content/visibility";
 import { channels, interests, learning, personalIntro, showreel, trainingLog } from "@/content/personal";
-import { RevealLines, FadeInItem } from "@/components/ui/Reveal";
+import { FadeInItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Placeholder, showPlaceholders } from "@/components/ui/Placeholder";
 import { Slate } from "@/components/ui/Frame";
-import { HeroTimeline } from "@/components/timeline/HeroTimeline";
-import { heroTracks } from "@/components/timeline/tracks";
+import { SplitHero } from "@/components/shared/SplitHero";
 import { site } from "@/content/site";
 
 export function PersonalHero() {
   const h = personalIntro.headline;
   return (
-    <section aria-labelledby="hero-title" className="container-x flex min-h-[92svh] flex-col justify-end pb-10 pt-[calc(var(--header-h)+48px)]">
-      <p className="t-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
-        <span className="text-ink">V2 · Personal</span>
-        <span aria-hidden className="hidden h-px w-8 bg-line-strong sm:block" />
-        <span>Video · photo · training</span>
-      </p>
-      <RevealLines
-        as="h1"
-        id="hero-title"
-        immediate
-        delay={0.1}
-        className="t-display mt-6 max-w-[15ch]"
-        lines={[h.before, <><span className="serif-accent text-brand">{h.accent}</span>{h.after}</>]}
-      />
-      <div className="mt-8 max-w-[56ch]">
-        {personalIntro.body ? (
-          <p className="t-body-lg text-ink-2">{personalIntro.body}</p>
-        ) : (
+    <SplitHero
+      mode="personal"
+      kicker={
+        <>
+          <span className="text-ink">V2 · Personal</span>
+          <span aria-hidden className="hidden h-px w-8 bg-line-strong sm:block" />
+          <span>Video · photo · training</span>
+        </>
+      }
+      lines={[h.before, <><span className="text-ink-2">{h.accent}</span>{h.after}</>]}
+      body={
+        personalIntro.body ?? (
           <>
-            <p className="t-body-lg text-ink-2">
-              The same person as V1, on a different track — editing, shooting, creating and getting stronger.
-              {" "}
-              <span className="text-ink">{site.motto.join(". ")}.</span>
-            </p>
-            <Placeholder className="mt-4">a few sentences in your own voice</Placeholder>
+            The same person as V1, on a different track — editing, shooting, creating and getting stronger.{" "}
+            <span className="text-ink">{site.motto.join(". ")}.</span>
+            <Placeholder className="mt-4 flex w-fit">a few sentences in your own voice</Placeholder>
           </>
-        )}
-      </div>
-      <HeroTimeline active="personal" tracks={heroTracks} />
-    </section>
+        )
+      }
+      links={[{ label: "What fills the other hours", href: "#interests" }]}
+      card={{
+        image: site.portrait,
+        overlay: "Off the clock.",
+        title: site.quote,
+        text: site.tagline,
+        link: { label: "Say hi", href: "#contact" },
+      }}
+    />
   );
 }
 
 export function Showreel() {
   return (
-    <Section id="showreel" index={chapter("personal", "showreel")} label="Showreel" title={["The", <><span className="serif-accent text-brand">reel</span>.</>]}>
+    <Section id="showreel" index={chapter("personal", "showreel")} label="Showreel" title={["The", <><span className="text-ink-2">reel</span>.</>]}>
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-10 lg:col-start-3">
           <div className="border border-line bg-surface">
@@ -88,7 +85,7 @@ export function Content() {
       id="content"
       index={chapter("personal", "content")}
       label="Content"
-      title={["Made for", <>the <span className="serif-accent text-brand">feed</span>.</>]}
+      title={["Made for", <>the <span className="text-ink-2">feed</span>.</>]}
       intro="Where the edits and photos end up."
     >
       <ul className="border-t border-line">
@@ -115,7 +112,7 @@ export function Content() {
 
 export function Interests() {
   return (
-    <Section id="interests" index={chapter("personal", "interests")} label="Interests" title={["What fills", <>the <span className="serif-accent text-brand">other</span> hours.</>]}>
+    <Section id="interests" index={chapter("personal", "interests")} label="Interests" title={["What fills", <>the <span className="text-ink-2">other</span> hours.</>]}>
       <ol className="border-t border-line">
         {interests.map((it, i) => (
           <FadeInItem key={it.title} delay={Math.min(i, 6) * 0.04} className="group grid items-baseline gap-2 border-b border-line py-5 md:grid-cols-12 md:gap-6">
@@ -138,7 +135,7 @@ export function TrainingLog() {
       id="training"
       index={chapter("personal", "training")}
       label="Training"
-      title={["Training", <><span className="serif-accent text-brand">log</span>.</>]}
+      title={["Training", <><span className="text-ink-2">log</span>.</>]}
       intro={<>Progress in public — sessions, milestones and what I learned. The only rule: <span className="text-ink">{site.quote.toLowerCase()}</span></>}
     >
       <div className="t-meta hidden grid-cols-12 gap-6 border-b border-line pb-2 text-xs text-ink-2 md:grid">
@@ -165,7 +162,7 @@ export function Learning() {
       id="learning"
       index={chapter("personal", "learning")}
       label="Learning"
-      title={["Always", <>in <span className="serif-accent text-brand">progress</span>.</>]}
+      title={["Always", <>in <span className="text-ink-2">progress</span>.</>]}
     >
       <ol className="grid gap-px border border-line bg-line sm:grid-cols-3">
         {learning.filter((l) => l.title || showPlaceholders).map((l, i) => (

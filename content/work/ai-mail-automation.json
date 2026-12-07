@@ -1,0 +1,35 @@
+{
+  "slug": "ai-mail-automation",
+  "title": "AI Mail Automation",
+  "summary": "Categorises incoming email and retrieves product information for AI-assisted replies.",
+  "role": "Primary developer, end to end",
+  "timeline": "2025 – 2026",
+  "context": "Macincode Technologies",
+  "client": null,
+  "confidential": true,
+  "stack": ["Python", "FastAPI", "RAG", "Embeddings", "Vector DB"],
+  "links": { "demo": null, "github": null, "video": null },
+
+  "problem": { "who": null, "before": null },
+  "goal": { "prove": null, "constraints": [] },
+
+  "architecture": {
+    "pipeline": [
+      { "label": "Inbox", "kind": "input" },
+      { "label": "Categorise", "kind": "model" },
+      { "label": "Product index", "kind": "store" },
+      { "label": "Retrieve", "kind": "process" },
+      { "label": "Draft reply", "kind": "output" }
+    ],
+    "modules": [
+      { "name": "Categorisation", "text": "Each incoming email is classified so it can be routed and answered the right way." },
+      { "name": "Product knowledge index", "text": "Product information is chunked, embedded and stored in a vector database." },
+      { "name": "Retrieval + AI-assisted reply", "text": "RAG pulls the relevant product information into the context for an AI-assisted response." },
+      { "name": "API", "text": "Built in Python on FastAPI." }
+    ]
+  },
+
+  "build": { "decisions": [], "hardProblems": [], "snippets": [] },
+  "demo": { "video": null, "screenshots": [] },
+  "result": { "worked": null, "numbers": [], "change": null, "status": null }
+}

@@ -26,7 +26,7 @@ export function RevealLines({
   return (
     <Tag id={id} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+        <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
           {immediate ? (
             <span className="line-up block" style={{ animationDelay: `${delay * 1000 + i * 60}ms` }}>
               {line}

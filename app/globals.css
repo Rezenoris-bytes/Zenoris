@@ -6,7 +6,7 @@
 
 :root,
 :root[data-mode="pro"] {
-  --paper: #f8f8f5;
+  --paper: #f4f4f2;
   --surface: #ffffff;
   --ink: #17191f;
   --ink-2: #4a4f5c;
@@ -16,7 +16,7 @@
   --clip: #0d2b6b;
   --clip-ghost: #0d2b6b1f;
   --on-clip: #f8f8f5;
-  --tally: #e8432e;
+  --tally: #fb7528; /* ZENORIS logo orange */
   --grain-opacity: 0;
   color-scheme: light;
 }
@@ -48,7 +48,7 @@
   --clip: #1c1e24;
   --clip-ghost: #ffffff08;
   --on-clip: #f7f8f8;
-  --tally: #ff5a45;
+  --tally: #ff8a3d;
   color-scheme: dark;
 }
 
@@ -88,9 +88,9 @@
   --color-on-clip: var(--on-clip);
   --color-tally: var(--tally);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-accent), ui-serif, Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-familjen), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -130,8 +130,8 @@
 }
 
 ::selection {
-  background: var(--tally);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* in @layer base so Tailwind utilities (text-*, outline-*) can override them */
@@ -149,31 +149,36 @@
 
 /* ───────────────────────── Type scale ───────────────────────── */
 
+/* Headings: Familjen Grotesk, regular weight, tight tracking — confident without shouting. */
 @utility t-display {
-  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 6rem);
-  line-height: 0.97;
-  letter-spacing: -0.038em;
-  font-weight: 540;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.3rem + 5.2vw, 6.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-weight: 400;
   text-wrap: balance;
 }
 @utility t-h1 {
-  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 540;
+  font-family: var(--font-display);
+  font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  font-weight: 400;
   text-wrap: balance;
 }
 @utility t-h2 {
-  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-weight: 540;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 400;
 }
 @utility t-h3 {
-  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  font-weight: 520;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.18rem + 0.45vw, 1.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 500;
 }
 @utility t-body-lg {
   font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
@@ -185,18 +190,6 @@
   line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-/* Newsreader italic at display optical size; weight + 6% size bump bring its stroke and x-height
-   in line with Geist so the accent reads as part of the sentence, not a thinner font pasted in. */
-@utility serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 460;
-  font-variation-settings: "opsz" 72;
-  font-size: 1.06em;
-  line-height: 0;
-  letter-spacing: -0.028em;
-  font-synthesis: none;
 }
 
 /* ───────────────────────── Layout ───────────────────────── */

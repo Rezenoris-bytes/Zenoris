@@ -17,7 +17,7 @@ const jsonLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Salem", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  worksFor: { "@type": "Organization", name: experience[0].company },
+  worksFor: { "@type": "Organization", name: experience[experience.length - 1].company },
   url: site.url,
 };
 
@@ -32,7 +32,7 @@ export default function ProfessionalHome() {
         id="work"
         index={chapter("pro", "work")}
         label="Work"
-        title={["Selected", <><span className="serif-accent text-brand">work</span>.</>]}
+        title={["Selected", <><span className="text-ink-2">work</span>.</>]}
         intro="Hover or focus a project to see how it's wired. Each opens a case study."
       >
         <WorkList />

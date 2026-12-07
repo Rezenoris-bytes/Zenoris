@@ -32,7 +32,7 @@ const short: Record<string, string> = {
 };
 
 export const heroTracks: Record<Mode, Clip[]> = {
-  pro: layout(projects.filter((p) => p.featured).map((p) => ({ label: short[p.slug] ?? p.title, href: `/work/${p.slug}` }))),
+  pro: layout(projects.map((p) => ({ label: short[p.slug] ?? p.title, href: `/work/${p.slug}` }))),
   personal: layout(
     [
     { label: "Edit", href: "/personal#showreel" },

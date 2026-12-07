@@ -1,0 +1,38 @@
+{
+  "slug": "slot-booking-workflow",
+  "title": "Funeral Entry & Slot Booking",
+  "summary": "A fully automated pipeline for data collection, entry and slot booking.",
+  "role": "Designed and built independently",
+  "timeline": "2025 – 2026",
+  "context": "Macincode Technologies",
+  "client": null,
+  "confidential": true,
+  "stack": ["n8n", "React", "Airtable"],
+  "links": { "demo": null, "github": null, "video": null },
+
+  "problem": { "who": null, "before": null },
+  "goal": { "prove": null, "constraints": [] },
+
+  "architecture": {
+    "pipeline": [
+      { "label": "React form", "kind": "input" },
+      { "label": "n8n workflow", "kind": "process" },
+      { "label": "Airtable", "kind": "store" },
+      { "label": "Slot booked", "kind": "output" }
+    ],
+    "modules": [
+      { "name": "Data collection (React)", "text": "A React front end collects the entry details." },
+      { "name": "Automation (n8n)", "text": "An n8n workflow takes it from there — entry and booking happen without manual steps." },
+      { "name": "Records (Airtable)", "text": "Airtable holds the entries and bookings." }
+    ]
+  },
+
+  "build": { "decisions": [], "hardProblems": [], "snippets": [] },
+  "demo": { "video": null, "screenshots": [] },
+  "result": {
+    "worked": "Data collection, entry and booking now run as one automated pipeline.",
+    "numbers": [],
+    "change": null,
+    "status": null
+  }
+}

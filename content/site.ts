@@ -39,9 +39,9 @@ export const site = {
 
 export type Mode = "pro" | "personal";
 
-export const modes: Record<Mode, { track: string; label: string; href: string }> = {
-  pro: { track: "V1", label: "Professional", href: "/" },
-  personal: { track: "V2", label: "Personal", href: "/personal" },
+export const modes: Record<Mode, { track: string; label: string; short: string; href: string }> = {
+  pro: { track: "V1", label: "Professional", short: "Pro", href: "/" },
+  personal: { track: "V2", label: "Personal", short: "Life", href: "/personal" },
 };
 
 export const sections: Record<Mode, { id: string; label: string }[]> = {

@@ -32,11 +32,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-pressed={theme ? dark : undefined}
       aria-label="Dark theme"
       title={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-line-strong ${className}`}
+      className={`grid size-8 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-line-strong ${className}`}
     >
       {/* both icons render on the server; CSS shows the right one before hydration */}
-      <Sun aria-hidden className="hidden size-[18px] [[data-theme=dark]_&]:block" strokeWidth={1.6} />
-      <Moon aria-hidden className="block size-[18px] [[data-theme=dark]_&]:hidden" strokeWidth={1.6} />
+      <Sun aria-hidden className="hidden size-[15px] [[data-theme=dark]_&]:block" strokeWidth={1.6} />
+      <Moon aria-hidden className="block size-[15px] [[data-theme=dark]_&]:hidden" strokeWidth={1.6} />
     </button>
   );
 }

@@ -1,0 +1,37 @@
+{
+  "slug": "attendance-management-system",
+  "title": "Attendance Management System",
+  "summary": "Attendance tracking and workforce records for construction sites.",
+  "role": "Developed the attendance module",
+  "timeline": "2026",
+  "context": "Metaspede",
+  "client": null,
+  "confidential": true,
+  "stack": ["Next.js", ".NET Web API", "ASP.NET Core", "EF Core", "MySQL"],
+  "links": { "demo": null, "github": null, "video": null },
+
+  "problem": {
+    "who": "Construction sites that need structured attendance tracking for their workforce.",
+    "before": null
+  },
+  "goal": { "prove": null, "constraints": [] },
+
+  "architecture": {
+    "pipeline": [
+      { "label": "Site check-in", "kind": "input" },
+      { "label": "Next.js app", "kind": "process" },
+      { "label": ".NET Web API", "kind": "process" },
+      { "label": "MySQL", "kind": "store" },
+      { "label": "Records", "kind": "output" }
+    ],
+    "modules": [
+      { "name": "Front end (Next.js)", "text": "Screens for recording attendance and managing employee data." },
+      { "name": "API (ASP.NET Core + EF Core)", "text": "A .NET Web API handles attendance and workforce logic, with EF Core for data access." },
+      { "name": "Database (MySQL)", "text": "Attendance records and employee data are stored in MySQL." }
+    ]
+  },
+
+  "build": { "decisions": [], "hardProblems": [], "snippets": [] },
+  "demo": { "video": null, "screenshots": [] },
+  "result": { "worked": null, "numbers": [], "change": null, "status": null }
+}

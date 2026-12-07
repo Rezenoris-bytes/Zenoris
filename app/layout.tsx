@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Familjen_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Providers } from "@/components/system/Providers";
@@ -7,16 +7,10 @@ import { SiteHeader } from "@/components/nav/SiteHeader";
 import { TimelineRuler } from "@/components/timeline/TimelineRuler";
 import { SiteFooter } from "@/components/nav/SiteFooter";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-/* Accent serif: variable weight + optical size, so the italic can match the sans' stroke weight at display sizes */
-const accent = Newsreader({
-  variable: "--font-accent",
-  subsets: ["latin"],
-  style: "italic",
-  axes: ["opsz"],
-  display: "swap",
-});
+/* Type: Familjen Grotesk for headings (set light + tight), Inter for reading, JetBrains Mono for labels. */
+const display = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"], display: "swap" });
+const body = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono-src", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -54,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-mode="pro"
       data-theme="light"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${accent.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />

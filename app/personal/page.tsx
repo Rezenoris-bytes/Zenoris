@@ -27,7 +27,7 @@ export default function PersonalHome() {
           id="photography"
           index={chapter("personal", "photography")}
           label="Photos"
-          title={["Contact", <><span className="serif-accent text-brand">sheet</span>.</>]}
+          title={["Contact", <><span className="text-ink-2">sheet</span>.</>]}
           intro="Select a frame to view it larger. Arrow keys step through; Esc closes."
         >
           <Gallery photos={showPlaceholders ? photos : photos.filter((p) => p.src)} />

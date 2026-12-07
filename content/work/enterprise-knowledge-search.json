@@ -1,0 +1,44 @@
+{
+  "slug": "enterprise-knowledge-search",
+  "title": "Enterprise & Knowledge Search",
+  "summary": "RAG and knowledge-graph search that replaced manual information lookup.",
+  "role": "Built it from scratch",
+  "timeline": "2025 – 2026",
+  "context": "Macincode Technologies",
+  "client": null,
+  "confidential": true,
+  "stack": ["Python", "FastAPI", "Knowledge Graph", "RAG", "Embeddings", "Vector DB"],
+  "links": { "demo": null, "github": null, "video": null },
+
+  "problem": {
+    "who": "Teams that needed answers from enterprise documents and internal knowledge.",
+    "before": "Finding information meant looking it up manually across documents."
+  },
+  "goal": { "prove": null, "constraints": [] },
+
+  "architecture": {
+    "pipeline": [
+      { "label": "Documents", "kind": "input" },
+      { "label": "Chunking", "kind": "process" },
+      { "label": "Embeddings", "kind": "model" },
+      { "label": "Vector + graph", "kind": "store" },
+      { "label": "Retrieve", "kind": "process" },
+      { "label": "LLM answer", "kind": "output" }
+    ],
+    "modules": [
+      { "name": "Ingestion & chunking", "text": "Source documents are split into chunks sized for retrieval." },
+      { "name": "Embeddings & vector retrieval", "text": "Chunks are embedded and stored in a vector database, so a question finds the passages closest in meaning." },
+      { "name": "Knowledge-graph search", "text": "A knowledge graph sits alongside vector search to retrieve related enterprise information." },
+      { "name": "RAG answers (FastAPI)", "text": "Retrieved context is passed to the model to produce the answer, served through a FastAPI back end." }
+    ]
+  },
+
+  "build": { "decisions": [], "hardProblems": [], "snippets": [] },
+  "demo": { "video": null, "screenshots": [] },
+  "result": {
+    "worked": "Manual information lookup was replaced by search.",
+    "numbers": [],
+    "change": null,
+    "status": null
+  }
+}

@@ -11,7 +11,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Project rows behave like clips; the sticky "programme monitor" shows the hovered/focused project's pipeline. */
 export function WorkList() {
-  const featured = projects.filter((p) => p.featured);
+  const featured = projects;
   const [active, setActive] = useState(0);
   const current = featured[active];
 
@@ -31,11 +31,11 @@ export function WorkList() {
                 <span className="t-meta pt-1.5 text-ink-2">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="t-h3 block transition-colors duration-200 group-hover:text-brand">{p.title}</span>
-                  <span className="mt-1.5 block max-w-[52ch] text-[15px] text-ink-2">{p.short}</span>
+                  <span className="mt-1.5 block max-w-[52ch] text-[15px] text-ink-2">{p.summary}</span>
                   <span className="t-meta mt-3 block text-xs text-ink-2">{p.stack.slice(0, 4).join(" · ")}</span>
                 </span>
                 <span className="flex flex-col items-end gap-2 pt-1">
-                  <span className="t-meta text-xs text-ink-2">{p.period}</span>
+                  <span className="t-meta text-xs text-ink-2">{p.timeline ?? ""}</span>
                   <ArrowUpRight
                     aria-hidden
                     className="size-5 text-ink-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
@@ -79,7 +79,7 @@ export function WorkList() {
                 <p className="t-meta text-xs text-ink-2">{current.context}</p>
                 <p className="mt-1 text-[17px] font-medium">{current.title}</p>
                 <div className="mt-5">
-                  <PipelineDiagram nodes={current.pipeline} />
+                  <PipelineDiagram nodes={current.architecture.pipeline} />
                 </div>
               </motion.div>
             </AnimatePresence>
