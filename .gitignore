@@ -46,3 +46,6 @@ next-env.d.ts
 
 # original brand art (large source PNGs; optimised copies live in public/brand)
 /ChatGPT Image*.png
+
+# local Claude Code settings
+/.claude/

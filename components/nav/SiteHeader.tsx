@@ -30,8 +30,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-x flex h-full items-center justify-between gap-3">
-        <Link href={home} aria-label={`Zenoris — ${site.name}, home`} className="py-2">
-          <Logo height={17} />
+        <Link href={home} aria-label={`Zenoris — ${site.name}, home`} className="group py-2">
+          <Logo height={16} className="[--logo-h:12px] min-[400px]:[--logo-h:14px] sm:[--logo-h:16px]" />
         </Link>
 
         <div className="flex items-center gap-1.5 sm:gap-2">

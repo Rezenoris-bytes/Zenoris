@@ -296,6 +296,63 @@
   animation: clip-in var(--dur-m) var(--ease-out) both;
 }
 
+/* ───────── ZENORIS logo motion (components/brand/Logo.tsx) ─────────
+   Build-up uses clip-path; the hover "equaliser" uses transform, so the two never fight. */
+@keyframes logo-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.logo-play .logo-letters {
+  animation: logo-wipe 0.8s var(--ease-out) 0.1s both;
+}
+.logo-play .logo-bar {
+  animation: logo-wipe 0.45s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i) * 90ms);
+}
+
+/* scroll-triggered version (footer) */
+.js [data-reveal="logo"] {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal="logo"] .logo-letters,
+.js [data-reveal="logo"] .logo-bar {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s var(--ease-out);
+}
+.js [data-reveal="logo"] .logo-bar {
+  transition-duration: 0.5s;
+  transition-delay: calc(0.45s + var(--i) * 110ms);
+}
+.js [data-reveal="logo"].is-in .logo-letters,
+.js [data-reveal="logo"].is-in .logo-bar {
+  clip-path: inset(0 0 0 0);
+}
+
+/* hover / focus on the logo's link: the E bars shift like an equaliser */
+.logo-bar {
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-out);
+  transition-delay: calc(var(--i) * 40ms);
+}
+.group:hover .logo-bar,
+.group:focus-visible .logo-bar {
+  transform: scaleX(var(--eq, 1));
+}
+.logo-bar:nth-of-type(2) {
+  --eq: 0.55;
+}
+.logo-bar:nth-of-type(3) {
+  --eq: 1.12;
+}
+.logo-bar:nth-of-type(4) {
+  --eq: 0.78;
+}
+
 @keyframes page-in {
   from {
     opacity: 0.001;
