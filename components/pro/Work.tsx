@@ -85,7 +85,7 @@ export function WorkList() {
             </AnimatePresence>
           </div>
           <div className="t-meta border-t border-line px-4 py-2.5 text-xs text-ink-2">
-            Architecture as described — screens to come
+            Select the project for the full case study
           </div>
         </div>
       </div>

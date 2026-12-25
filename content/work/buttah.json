@@ -1,0 +1,152 @@
+{
+  "slug": "buttah",
+  "title": "Buttah",
+  "summary": "An online saree shop where customers can add a blouse stitched to their measurements and pay in one checkout.",
+  "role": "Designed and built it end to end",
+  "timeline": "Oct 2026 – Present",
+  "context": "buttah.in",
+  "client": null,
+  "confidential": false,
+  "stack": [
+    "Next.js",
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "Razorpay",
+    "Nginx"
+  ],
+  "links": {
+    "demo": "https://buttah.in/",
+    "github": null,
+    "video": null
+  },
+  "problem": {
+    "who": "Women in Tamil Nadu and South India buying sarees for weddings, festivals and work, mostly on mid-range phones over 4G.",
+    "before": null
+  },
+  "goal": {
+    "prove": "That a customer can choose a saree, add a stitched blouse, see the full price and pay, all in one flow.",
+    "constraints": [
+      "One server",
+      "Mid-range phones on 4G",
+      "Must never oversell"
+    ]
+  },
+  "architecture": {
+    "pipeline": [
+      {
+        "label": "Shopper",
+        "kind": "input"
+      },
+      {
+        "label": "Next.js shop",
+        "kind": "process"
+      },
+      {
+        "label": "NestJS API",
+        "kind": "process"
+      },
+      {
+        "label": "PostgreSQL",
+        "kind": "store"
+      },
+      {
+        "label": "Razorpay",
+        "kind": "process"
+      },
+      {
+        "label": "Paid order",
+        "kind": "output"
+      }
+    ],
+    "modules": [
+      {
+        "name": "Shop front (Next.js)",
+        "text": "Collections, saree pages, wishlist, bag and checkout. Shoppers can order as a guest or sign in with a one-time email code."
+      },
+      {
+        "name": "Blouse stitching",
+        "text": "Shoppers pick a style, then a standard size or their own measurements. They can also upload their own design."
+      },
+      {
+        "name": "Orders and payments (NestJS)",
+        "text": "The API works out the price, reserves the stock, opens Razorpay for that amount and confirms the order once payment arrives."
+      },
+      {
+        "name": "Admin",
+        "text": "Products, stock, purchases, orders, refunds, GST invoices, coupons, reviews and sales reports in one place."
+      }
+    ]
+  },
+  "build": {
+    "decisions": [
+      {
+        "title": "Everything on one server",
+        "why": "The shop, the API and PostgreSQL run on a single server, with no Docker or Redis to look after."
+      },
+      {
+        "title": "The server sets the price, not the browser",
+        "why": "The API calculates the total and Razorpay opens for exactly that amount, so a changed page can’t change what is charged."
+      },
+      {
+        "title": "“Saree only” is the default",
+        "why": "Stitching is an extra step on the same page. No blouse prices appear until the shopper asks for one."
+      }
+    ],
+    "hardProblems": [
+      {
+        "problem": "Two shoppers buying the last saree at the same moment.",
+        "solution": "Checkout reserves stock in a database transaction, so the same piece can’t be sold twice. With 60 buyers after 20 sarees, exactly 20 orders went through."
+      },
+      {
+        "problem": "A slow payment gateway could stall the whole shop.",
+        "solution": "Checkout was holding a database connection while it waited for Razorpay. I moved that wait outside the transaction, and catalogue requests in the same test dropped from 6.1 seconds to under 20 ms."
+      },
+      {
+        "problem": "“Best sellers” slowed down as orders grew.",
+        "solution": "It recounted the order history for every saree. Counting sales once for the whole list took it from 13 to 74 requests a second, with 100,000 test orders."
+      }
+    ],
+    "snippets": []
+  },
+  "demo": {
+    "video": null,
+    "screenshots": [
+      {
+        "src": "/work/buttah/blouse.webp",
+        "alt": "Saree page with the blouse panel open, showing sleeve styles, prices and size choices.",
+        "caption": "Adding a stitched blouse: pick a style, then a size or your own measurements."
+      },
+      {
+        "src": "/work/buttah/product.webp",
+        "alt": "Rose Gulabi Organza saree page with photos, price and add-to-bag buttons.",
+        "caption": "A saree page, with “Saree only” chosen by default."
+      },
+      {
+        "src": "/work/buttah/phone.webp",
+        "alt": "The same saree page on a phone, with the total and buy buttons fixed at the bottom.",
+        "caption": "On a phone, the total and the buy buttons stay within reach."
+      }
+    ]
+  },
+  "result": {
+    "worked": "The shop front, blouse stitching, online payment and the admin run as one system.",
+    "numbers": [
+      {
+        "value": "0 oversold",
+        "label": "60 buyers competing for 20 sarees, in a load test on my PC"
+      },
+      {
+        "value": "5.5×",
+        "label": "more “Best sellers” requests handled after the fix, same test setup"
+      },
+      {
+        "value": "100,000",
+        "label": "test orders in the database during load testing"
+      }
+    ],
+    "change": null,
+    "status": "Live at buttah.in"
+  }
+}

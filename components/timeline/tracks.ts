@@ -22,6 +22,7 @@ function layout(items: { label: string; href: string }[], gap = 0.008, minSlots 
 }
 
 const short: Record<string, string> = {
+  buttah: "Buttah",
   "enterprise-knowledge-search": "Enterprise Search",
   "ai-mail-automation": "Mail AI",
   "slot-booking-workflow": "Slot Booking · n8n",

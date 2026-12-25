@@ -61,6 +61,10 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <p className="t-meta mb-2 text-[12px] text-ink-2">{children}</p>
 );
 
+/** Hides a label together with its missing answer in production; shows both (with a marker) in development. */
+const Field = ({ has, className, children }: { has: boolean; className?: string; children: React.ReactNode }) =>
+  has || showPlaceholders ? <div className={className}>{children}</div> : null;
+
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const p = getProject(slug);
@@ -100,7 +104,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           {[
             ["My role", p.role],
             ["Timeline", p.timeline],
-            ["Built at", p.context],
+            ["Where", p.context],
           ].map(([k, v]) => (
             <div key={k} className="bg-paper p-4">
               <dt className="t-meta text-[12px] text-ink-2">{k}</dt>
@@ -144,14 +148,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {on("problem") && (
         <Block id="problem" n={num("problem")} title="The problem">
           <div className="grid gap-8 md:grid-cols-2">
-            <div>
+            <Field has={!!p.problem.who}>
               <Label>Who needed it</Label>
               <p className="t-body-lg">{p.problem.who ?? <Placeholder>who needed this</Placeholder>}</p>
-            </div>
-            <div>
+            </Field>
+            <Field has={!!p.problem.before}>
               <Label>What was broken or slow</Label>
               <p className="t-body-lg">{p.problem.before ?? <Placeholder>what was broken or slow before</Placeholder>}</p>
-            </div>
+            </Field>
           </div>
         </Block>
       )}
@@ -159,11 +163,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* 3 · POC goal */}
       {on("goal") && (
         <Block id="goal" n={num("goal")} title="POC goal">
+          <Field has={!!p.goal.prove} className="mb-8">
           <Label>What I set out to prove</Label>
           <p className="t-body-lg max-w-[60ch]">{p.goal.prove ?? <Placeholder>what the proof of concept had to prove</Placeholder>}</p>
-          <Label>
-            <span className="mt-8 block">Constraints</span>
-          </Label>
+          </Field>
+          <Field has={p.goal.constraints.length > 0}>
+          <Label>Constraints</Label>
           {p.goal.constraints.length ? (
             <ul className="flex flex-wrap gap-2">
               {p.goal.constraints.map((c) => (
@@ -175,6 +180,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           ) : (
             <Placeholder>time, budget, team size</Placeholder>
           )}
+          </Field>
         </Block>
       )}
 
@@ -207,6 +213,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* 5 · How I built it */}
       {on("build") && (
         <Block id="build" n={num("build")} title="How I built it">
+          <Field has={p.build.decisions.length > 0} className="mb-12">
           <Label>Key decisions — and why</Label>
           {p.build.decisions.length ? (
             <ul className="divide-y divide-line border-y border-line">
@@ -220,8 +227,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           ) : (
             <Placeholder>2–3 decisions, e.g. “chose X over Y because…”</Placeholder>
           )}
+          </Field>
 
-          <div className="mt-12">
+          <Field has={p.build.hardProblems.length > 0} className="mb-12">
             <Label>Hard problems</Label>
             {p.build.hardProblems.length ? (
               <ol className="grid gap-4 md:grid-cols-2">
@@ -239,9 +247,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ) : (
               <Placeholder>2–3 hard problems and how you solved them</Placeholder>
             )}
-          </div>
+          </Field>
 
-          <div className="mt-12">
+          <Field has={p.build.snippets.length > 0}>
             <Label>Code worth showing</Label>
             {p.build.snippets.length ? (
               <div className="space-y-6">
@@ -261,7 +269,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ) : (
               <Placeholder>one or two short, interesting snippets</Placeholder>
             )}
-          </div>
+          </Field>
         </Block>
       )}
 
@@ -315,18 +323,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </dl>
           )}
           <div className="grid gap-8 md:grid-cols-3">
-            <div>
+            <Field has={!!p.result.worked}>
               <Label>What worked</Label>
               <p className="text-[15.5px] leading-relaxed">{p.result.worked ?? <Placeholder>what worked</Placeholder>}</p>
-            </div>
-            <div>
+            </Field>
+            <Field has={!!p.result.change}>
               <Label>What I’d change</Label>
               <p className="text-[15.5px] leading-relaxed">{p.result.change ?? <Placeholder>what you’d do differently</Placeholder>}</p>
-            </div>
-            <div>
+            </Field>
+            <Field has={!!p.result.status}>
               <Label>Status</Label>
               <p className="text-[15.5px] leading-relaxed">{p.result.status ?? <Placeholder>POC → production?</Placeholder>}</p>
-            </div>
+            </Field>
           </div>
         </Block>
       )}

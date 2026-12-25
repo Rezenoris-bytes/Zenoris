@@ -4,6 +4,7 @@
  * The order of `projects` is the order on the site and the Next/Previous order on case-study pages.
  */
 import type { CaseStudy, PipelineNode } from "./work/schema";
+import buttah from "./work/buttah.json";
 import enterpriseSearch from "./work/enterprise-knowledge-search.json";
 import mailAutomation from "./work/ai-mail-automation.json";
 import slotBooking from "./work/slot-booking-workflow.json";
@@ -12,7 +13,7 @@ import hrPortal from "./work/hr-recruitment-portal.json";
 
 export type { CaseStudy, PipelineNode };
 
-export const projects = [enterpriseSearch, mailAutomation, slotBooking, attendance, hrPortal] as CaseStudy[];
+export const projects = [buttah, enterpriseSearch, mailAutomation, slotBooking, attendance, hrPortal] as CaseStudy[];
 
 /** Smaller credits shown as a compact list under the case studies (no page of their own). */
 export const moreWork: { title: string; note: string; context: string }[] = [
