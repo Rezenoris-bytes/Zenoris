@@ -1,2 +1,5 @@
 # Cloudflare static-asset redirects
 /favicon.ico /icon.svg 301
+
+# Google Search Console: serve the file at its exact .html address (Cloudflare would redirect it)
+/google0ad4bea061a0c1ea.html /google0ad4bea061a0c1ea 200
