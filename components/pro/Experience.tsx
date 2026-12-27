@@ -20,9 +20,9 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index={chapter("pro", "experience")}
+      index={chapter("experience")}
       label="Experience"
-      title={["From features", <>to <span className="text-ink-2">owning products.</span></>]}
+      title={["Work", <><span className="text-ink-2">experience</span>.</>]}
       intro={
         <>
           <span className="text-ink">{experienceStory.thread}</span> {experienceStory.intro}

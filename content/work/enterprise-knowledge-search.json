@@ -10,6 +10,11 @@
   "stack": ["Python", "FastAPI", "Knowledge Graph", "RAG", "Embeddings", "Vector DB"],
   "links": { "demo": null, "github": null, "video": null },
 
+  "lines": {
+    "title": ["Your files are messy.", "Your answers shouldn’t be."],
+    "results": ["The right passage", "Related information", "One clear answer"]
+  },
+
   "problem": {
     "who": "Teams that needed answers from enterprise documents and internal knowledge.",
     "before": "Finding information meant looking it up manually across documents."

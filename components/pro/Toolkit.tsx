@@ -26,7 +26,6 @@ const fallback: Record<string, LucideIcon> = {
   "Semantic search": Search,
   "REST APIs": Webhook,
   "JWT / OAuth": KeyRound,
-  MSSQL: Database,
   pgvector: Database,
   Chroma: Layers,
   Recharts: ChartLine,
@@ -79,7 +78,7 @@ export function Toolkit() {
   return (
     <Section
       id="toolkit"
-      index={chapter("pro", "toolkit")}
+      index={chapter("toolkit")}
       label="Stack"
       title={["The stack", <>I <span className="text-ink-2">work with.</span></>]}
       intro="Grouped the way I reach for them on a project. Hover a tile for its colour."

@@ -24,6 +24,9 @@ export type CaseStudy = {
   stack: string[];
   links: { demo: string | null; github: string | null; video: string | null };
 
+  /** Optional moving visual under the header: tangled lines that straighten into these results. */
+  lines?: { title: string[]; results: string[] };
+
   problem: { who: string | null; before: string | null };
   goal: { prove: string | null; constraints: string[] };
   architecture: {

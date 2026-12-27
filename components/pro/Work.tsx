@@ -1,110 +1,94 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { moreWork, projects } from "@/content/projects";
-import { PipelineDiagram } from "./PipelineDiagram";
+import { FadeIn, FadeInItem } from "@/components/ui/Reveal";
+import { HeroLines } from "./HeroLines";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-/** Project rows behave like clips; the sticky "programme monitor" shows the hovered/focused project's pipeline. */
+/** One project with its screenshot, one with its moving lines, the rest as plain rows, smaller credits folded away. */
 export function WorkList() {
-  const featured = projects;
-  const [active, setActive] = useState(0);
-  const current = featured[active];
+  const [lead, ...others] = projects;
+  const drawn = others.find((p) => p.lines);
+  const rest = others.filter((p) => p !== drawn);
+  const shot = lead.demo.screenshots.find((s) => s.src.includes("product")) ?? lead.demo.screenshots[0];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
-      <ol className="border-t border-line lg:col-span-7">
-        {featured.map((p, i) => {
-          const on = i === active;
-          return (
-            <li key={p.slug} className="relative border-b border-line">
-              <Link
-                href={`/work/${p.slug}`}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-3 py-6 md:grid-cols-[3rem_1fr_auto] md:py-7"
-              >
-                <span className="t-meta pt-1.5 text-ink-2">{String(i + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="t-h3 block transition-colors duration-200 group-hover:text-brand">{p.title}</span>
-                  <span className="mt-1.5 block max-w-[52ch] text-[15px] text-ink-2">{p.summary}</span>
-                  <span className="t-meta mt-3 block text-xs text-ink-2">{p.stack.slice(0, 4).join(" · ")}</span>
-                </span>
-                <span className="flex flex-col items-end gap-2 pt-1">
-                  <span className="t-meta text-xs text-ink-2">{p.timeline ?? ""}</span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-5 text-ink-2 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
-                    strokeWidth={1.5}
-                  />
-                </span>
-              </Link>
-              {/* the clip bar */}
-              <motion.span
-                aria-hidden
-                className="absolute bottom-[-1px] left-0 h-[3px] w-full origin-left bg-brand"
-                initial={false}
-                animate={{ scaleX: on ? 1 : 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
+    <div>
+      <FadeIn>
+        <Link href={`/work/${lead.slug}`} className="group grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {shot && (
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-line-strong lg:col-span-7">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                sizes="(min-width: 1024px) 58vw, 92vw"
+                className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
               />
-            </li>
-          );
-        })}
-      </ol>
-
-      {/* programme monitor */}
-      <div className="hidden lg:col-span-5 lg:block">
-        <div className="sticky top-24 border border-line bg-surface">
-          <div className="t-meta flex items-center justify-between border-b border-line px-4 py-2.5 text-xs text-ink-2">
-            <span className="flex items-center gap-2">
-              <span className="inline-block size-1.5 animate-pulse rounded-full bg-tally" /> Programme
-            </span>
-            <span className="tabular-nums">
-              {String(active + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}
+            </div>
+          )}
+          <div className="lg:col-span-5">
+            <h3 className="t-h1">{lead.title}</h3>
+            <p className="t-body-lg mt-4 max-w-[40ch] text-ink-2">{lead.summary}</p>
+            <span className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-[16px] font-medium text-paper transition-opacity group-hover:opacity-85">
+              View project
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
           </div>
-          <div className="min-h-[380px] p-5">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={current.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-              >
-                <p className="t-meta text-xs text-ink-2">{current.context}</p>
-                <p className="mt-1 text-[17px] font-medium">{current.title}</p>
-                <div className="mt-5">
-                  <PipelineDiagram nodes={current.architecture.pipeline} />
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <div className="t-meta border-t border-line px-4 py-2.5 text-xs text-ink-2">
-            Select the project for the full case study
-          </div>
-        </div>
-      </div>
+        </Link>
+      </FadeIn>
 
-      <div className="lg:col-span-7">
-        <h3 className="t-meta mb-3 text-ink-2">Also cut</h3>
-        <ul className="divide-y divide-line border-y border-line">
-          {moreWork.map((w) => (
-            <li key={w.title} className="grid gap-1 py-3 text-[15px] sm:grid-cols-[1fr_auto] sm:gap-6">
-              <span>
-                <span className="font-medium">{w.title}</span>
-                <span className="text-ink-2"> — {w.note}</span>
+      {drawn?.lines && (
+        <FadeIn className="mt-20 md:mt-32">
+          <Link href={`/work/${drawn.slug}`} data-lines-area className="group block">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+              <div>
+                <h3 className="t-h1">{drawn.title}</h3>
+                <p className="t-body-lg mt-4 max-w-[46ch] text-ink-2">{drawn.lines.title.join(" ")}</p>
+              </div>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-ink px-6 text-[16px] font-medium text-paper transition-opacity group-hover:opacity-85 lg:self-auto">
+                View project
+                <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </span>
-              <span className="t-meta text-xs text-ink-2 sm:pt-1">{w.context}</span>
+            </div>
+            <div className="-mx-[var(--gutter)] mt-8 flex h-[clamp(260px,32vw,400px)] flex-col">
+              <HeroLines fade results={drawn.lines.results.map((label) => ({ label }))} />
+            </div>
+          </Link>
+        </FadeIn>
+      )}
+
+      <ul className="mt-16 border-t border-line-strong md:mt-24">
+        {rest.map((p) => (
+          <FadeInItem key={p.slug} className="border-b border-line-strong">
+            <Link
+              href={`/work/${p.slug}`}
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-7 md:grid-cols-[5fr_6fr_auto] md:py-9"
+            >
+              <h3 className="t-h2 text-balance">{p.title}</h3>
+              <p className="col-start-1 text-[17px] leading-relaxed text-ink-2 md:col-start-2 md:max-w-[46ch]">{p.summary}</p>
+              <span className="col-start-2 row-span-2 row-start-1 grid size-12 place-items-center rounded-full border border-line-strong transition-colors duration-200 group-hover:border-tally group-hover:bg-tally group-hover:text-[#111] md:col-start-3 md:row-span-1">
+                <ArrowRight aria-hidden className="size-5" strokeWidth={1.6} />
+              </span>
+            </Link>
+          </FadeInItem>
+        ))}
+      </ul>
+
+      <details className="group/more mt-8">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-5 text-[16px] transition-colors hover:border-ink [&::-webkit-details-marker]:hidden">
+          {moreWork.length} smaller projects
+          <ChevronDown aria-hidden className="size-4 transition-transform duration-200 group-open/more:rotate-180" />
+        </summary>
+        <ul className="mt-8 grid gap-x-12 gap-y-7 md:grid-cols-2">
+          {moreWork.map((w) => (
+            <li key={w.title} className="text-[16px]">
+              <span className="block font-medium">{w.title}</span>
+              <span className="text-ink-2">{w.note}</span>
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     </div>
   );
 }
-

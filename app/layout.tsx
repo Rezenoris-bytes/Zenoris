@@ -36,16 +36,16 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint: resolves theme (saved → system) and mode (from the URL) so there is no flash.
+ * Runs before first paint: resolves the theme (saved → system) so there is no flash.
  * See node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md
  */
-const boot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;d.classList.add('js');d.dataset.mode=location.pathname.indexOf('/personal')===0?'personal':'pro'}catch(e){}})()`;
+const boot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;d.classList.add('js')}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-mode="pro"
+      data-scroll-behavior="smooth"
       data-theme="light"
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable}`}

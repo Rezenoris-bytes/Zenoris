@@ -58,17 +58,14 @@ export const toolkit: ToolTrack[] = [
     ],
   },
   {
-    name: "Data",
+    name: "Database",
     items: [
       { name: "PostgreSQL", icon: "postgresql" },
-      { name: "MySQL", icon: "mysql" },
-      { name: "MongoDB", icon: "mongodb" },
-      { name: "SQLite", icon: "sqlite" },
-      { name: "Prisma", icon: "prisma" },
-      { name: "Redis", icon: "redis" },
-      { name: "MSSQL" },
       { name: "pgvector" },
+      { name: "Prisma", icon: "prisma" },
       { name: "Chroma" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "MySQL", icon: "mysql" },
     ],
   },
   {
@@ -86,7 +83,6 @@ export const toolkit: ToolTrack[] = [
     name: "Commerce & CMS",
     items: [
       { name: "Shopify", icon: "shopify" },
-      { name: "Sanity", icon: "sanity" },
       { name: "WordPress", icon: "wordpress" },
     ],
   },
@@ -186,9 +182,9 @@ export const experience: Job[] = [
     start: "Jun 2026",
     end: "Present",
     kind: "Now",
-    situation: "Client work and product work running in parallel, each with its own stack and deadline.",
+    situation: "Metaspede builds client websites alongside its own business software. Several of those projects were running at once: two client sites, an online shop with a blog, and attendance tracking for construction sites. Each had its own stack and its own deadline.",
     owned: "Two client websites with custom CMS panels, the Laser Experts e-commerce site and blog, and an attendance module for construction sites.",
-    did: "I move across front end, CMS, e-commerce and business modules as each project needs. I use AI to move faster, and I review and own everything that ships.",
+    did: "Built the client sites in Next.js with admin panels, and the attendance module in Next.js, .NET and MySQL. I move between them as each project needs. I use AI to work faster, and I review and own everything that ships.",
     outcome: "In progress — several projects live at once.",
     taught: "Today: taking a rough business idea and owning it all the way to a working product.",
   },
@@ -198,15 +194,4 @@ export const alsoDid = [
   "Organised SaaS tech events: logistics, communication, team coordination",
   "Supported D2C product events",
   "HackTech 2K22 participant",
-];
-
-/**
- * Lab: things he works with beyond client delivery. The topics come from the résumé's skill list;
- * the write-ups don't exist yet, so `note` is null and renders as a placeholder.
- */
-export const lab: { title: string; tag: string; note: string | null }[] = [
-  { title: "Knowledge graphs next to vector search", tag: "Retrieval", note: null },
-  { title: "Local LLMs with Ollama / llama.cpp", tag: "Inference", note: null },
-  { title: "Agent-style n8n workflows", tag: "Automation", note: null },
-  { title: "Multi-tenant Postgres with row-level security", tag: "Data", note: null },
 ];

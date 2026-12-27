@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, FolderGit2, Lock, PlayCircle } from "lucide-react";
 import { getProject, projects, type CaseStudy } from "@/content/projects";
+import { HeroLines } from "@/components/pro/HeroLines";
 import { PipelineDiagram } from "@/components/pro/PipelineDiagram";
 import { CaseNav } from "@/components/work/CaseNav";
 import { RevealLines, FadeIn } from "@/components/ui/Reveal";
@@ -141,6 +142,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           )}
         </div>
       </header>
+
+      {p.lines && (
+        <section aria-labelledby="lines-title" className="-mx-[var(--gutter)] pb-16 pt-6 md:pb-24">
+          <RevealLines id="lines-title" lines={p.lines.title} className="t-h1 px-[var(--gutter)]" />
+          <div className="mt-8 flex h-[clamp(280px,38vw,440px)] flex-col">
+            <HeroLines fade results={p.lines.results.map((label) => ({ label }))} />
+          </div>
+        </section>
+      )}
 
       <CaseNav items={sections.map((s) => ({ id: s.id, label: s.label }))} />
 

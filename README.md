@@ -1,7 +1,6 @@
-# Vignesh M — portfolio ("Two Tracks")
+# Vignesh M — portfolio
 
-One site, two tracks: **V1 Professional** (`/`) and **V2 Personal** (`/personal`). The site borrows the grammar of a
-video-editing timeline: timecodes, clips, a playhead, and a "cut" when you switch tracks.
+A one-page portfolio with case studies (`/work/…`) and a blog (`/blog`).
 
 - Research, direction, design system, validation: [`docs/`](docs/) (01 → 04), screenshots in `docs/screenshots`,
   Lighthouse reports in `docs/lighthouse`.
@@ -26,11 +25,11 @@ npm start            # serve ./out locally
 
 | File | What |
 |---|---|
-| `content/site.ts` | name, role, email, socials, portrait, motto, résumé path |
+| `content/site.ts` | name, role, email, socials, call booking, portrait, motto, résumé path |
 | `content/work/*.json` | one file per case study (schema: `content/work/schema.ts`) — header, problem, POC goal, architecture, build decisions, demo, result |
 | `content/projects.ts` | which case studies appear, in what order (also Next/Previous order), plus the smaller "also built" list |
-| `content/professional.ts` | about, stack (with logo slugs from simpleicons.org), experience story, Lab |
-| `content/personal.ts` | showreel, channels, photos (put files in `public/photos`), interests, training log, learning |
+| `content/professional.ts` | about, stack (with logo slugs from simpleicons.org), experience story |
+| `content/posts.ts` | blog articles and essays |
 
 `null` fields render as dashed **"To add"** markers in development. Production builds (`.env.production`,
 `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`) hide them, and a section with no real content yet is dropped entirely —
@@ -63,6 +62,5 @@ files written as folders but requested as flat names). Don't remove it or client
 
 ## Stack
 
-Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion (mode cut, playhead, pill,
-monitor) · CSS + one IntersectionObserver for scroll reveals · lucide-react. No WebGL, no smooth-scroll
+Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · CSS + one IntersectionObserver for scroll reveals · lucide-react. No WebGL, no smooth-scroll
 library, no preloader.

@@ -11,7 +11,7 @@ export default function OG() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F8F8F5", color: "#17191F", padding: 72 }}>
-        <div style={{ display: "flex", fontSize: 24, letterSpacing: 2, color: "#4A4F5C" }}>V1 · PROFESSIONAL   /   V2 · PERSONAL</div>
+        <div style={{ display: "flex", fontSize: 24, letterSpacing: 2, color: "#4A4F5C" }}>FULL-STACK + AI · SALEM, INDIA</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }}>{site.name}</div>
           <div style={{ fontSize: 40, marginTop: 16, color: "#0D2B6B" }}>{site.role}</div>
