@@ -9,7 +9,7 @@ export const site = {
   role: "AI-integrated full-stack developer",
   location: "Salem, Tamil Nadu, India",
   timezone: "IST · UTC+5:30",
-  /** Used for metadata, sitemap and OG. Set NEXT_PUBLIC_SITE_URL in Vercel. */
+  /** Used for metadata, sitemap and OG. Set in .env.production. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Vignesh M — AI-integrated full-stack developer in Salem, India. RAG search, AI mail automation, n8n workflows and the React, Next.js, FastAPI and .NET apps around them.",
