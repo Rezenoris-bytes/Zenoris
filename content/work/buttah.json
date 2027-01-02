@@ -114,18 +114,18 @@
     "video": null,
     "screenshots": [
       {
-        "src": "/work/buttah/blouse.webp",
-        "alt": "Saree page with the blouse panel open, showing sleeve styles, prices and size choices.",
-        "caption": "Adding a stitched blouse: pick a style, then a size or your own measurements."
+        "src": "/work/buttah/product.webp",
+        "alt": "Red organza saree page on Buttah with photos, price, and add-to-bag and buy-now buttons.",
+        "caption": "A saree page, with the price, quantity and delivery check beside the photos."
       },
       {
-        "src": "/work/buttah/product.webp",
-        "alt": "Rose Gulabi Organza saree page with photos, price and add-to-bag buttons.",
-        "caption": "A saree page, with “Saree only” chosen by default."
+        "src": "/work/buttah/sarees.webp",
+        "alt": "Buttah saree list with four sarees, their prices and a buy-now button on each.",
+        "caption": "The saree list: shoppers can buy straight from here."
       },
       {
         "src": "/work/buttah/phone.webp",
-        "alt": "The same saree page on a phone, with the total and buy buttons fixed at the bottom.",
+        "alt": "The red organza saree page on a phone, with the total and buy buttons fixed at the bottom.",
         "caption": "On a phone, the total and the buy buttons stay within reach."
       }
     ]

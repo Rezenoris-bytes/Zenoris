@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { moreWork, projects } from "@/content/projects";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { clientSites, moreWork, projects } from "@/content/projects";
 import { FadeIn, FadeInItem } from "@/components/ui/Reveal";
 import { HeroLines } from "./HeroLines";
 
-/** One project with its screenshot, one with its moving lines, the rest as plain rows, smaller credits folded away. */
+/** One project with its screenshot, one with its moving lines, the rest as plain rows, then live client sites. Smaller credits are folded away. */
 export function WorkList() {
   const [lead, ...others] = projects;
   const drawn = others.find((p) => p.lines);
@@ -75,7 +75,36 @@ export function WorkList() {
         ))}
       </ul>
 
-      <details className="group/more mt-8">
+      <h3 className="t-h1 mt-20 md:mt-32">Client websites, live now</h3>
+      <ul className="mt-8 grid gap-x-8 gap-y-12 md:mt-12 md:grid-cols-2 lg:gap-x-12 lg:gap-y-16">
+        {clientSites.map((s) => (
+          <FadeInItem key={s.href}>
+            <a href={s.href} target="_blank" rel="noopener" className="group block">
+              <div className="relative aspect-[9/5] overflow-hidden rounded-[14px] border border-line-strong">
+                <Image
+                  src={s.image}
+                  alt={`Home page of ${s.name}`}
+                  fill
+                  sizes="(min-width: 768px) 46vw, 92vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="mt-5 flex items-start justify-between gap-6">
+                <div>
+                  <h4 className="t-h3">{s.name}</h4>
+                  <p className="mt-1 text-[17px] leading-relaxed text-ink-2">{s.note}</p>
+                </div>
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line-strong transition-colors duration-200 group-hover:border-tally group-hover:bg-tally group-hover:text-[#111]">
+                  <ArrowUpRight aria-hidden className="size-5" strokeWidth={1.6} />
+                  <span className="sr-only">Opens in a new tab</span>
+                </span>
+              </div>
+            </a>
+          </FadeInItem>
+        ))}
+      </ul>
+
+      <details className="group/more mt-16">
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-5 text-[16px] transition-colors hover:border-ink [&::-webkit-details-marker]:hidden">
           {moreWork.length} smaller projects
           <ChevronDown aria-hidden className="size-4 transition-transform duration-200 group-open/more:rotate-180" />

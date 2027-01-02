@@ -161,8 +161,8 @@ export const experience: Job[] = [
     kind: "Independent",
     situation: "Small businesses that needed a website they could run themselves, without hiring a team.",
     owned: "Everything — requirements, design decisions, build, SEO and deployment.",
-    did: "Built a full-stack Next.js site with its own CMS panel so the client could update content, and two SEO-ready business sites structured for search.",
-    outcome: "3 client projects delivered end to end, all on schedule.",
+    did: "Built a full-stack Next.js site with its own CMS panel so the client could update content, and business sites structured for search.",
+    outcome: "Four client websites, all live today.",
     taught: "Owning a project means owning the first conversation, not just the code.",
   },
   {
